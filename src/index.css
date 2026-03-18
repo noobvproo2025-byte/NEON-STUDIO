@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-neon-yellow: #FFD700;
+  --color-neon-yellow-glow: rgba(255, 215, 0, 0.5);
+  --color-dark-bg: #050505;
+  --color-dark-surface: #111111;
+  --color-dark-surface-glass: rgba(17, 17, 17, 0.6);
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-white font-sans antialiased selection:bg-neon-yellow selection:text-black;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-gradient-to-br from-[#1a1a1a]/80 to-[#000000]/60 backdrop-blur-[20px] border border-white/20 border-t-white/40 border-l-white/40 shadow-[inset_0_1px_2px_rgba(255,255,255,0.3),0_10px_30px_rgba(0,0,0,0.5),0_0_20px_rgba(255,215,0,0.1)];
+  }
+  
+  .glass-card {
+    @apply bg-gradient-to-br from-[#1a1a1a]/80 to-[#000000]/60 backdrop-blur-[20px] border border-white/20 border-t-white/40 border-l-white/40 shadow-[inset_0_1px_2px_rgba(255,255,255,0.3),0_10px_30px_rgba(0,0,0,0.5),0_0_20px_rgba(255,215,0,0.1)] rounded-[24px] relative overflow-hidden;
+  }
+  
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-b from-white/[0.05] to-transparent pointer-events-none;
+  }
+  
+  .glow-hover {
+    @apply transition-all duration-500 ease-out hover:scale-[1.04] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_20px_40px_rgba(0,0,0,0.6),0_0_40px_rgba(255,215,0,0.4)] hover:border-neon-yellow/50 hover:z-10;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px var(--color-neon-yellow-glow);
+  }
+}
+
